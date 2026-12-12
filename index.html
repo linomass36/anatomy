@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy tutoring with Gabriel · one-to-one, in English</title>
+<meta name="description" content="One-to-one anatomy tutoring for medical students in Poland. Online or in Lublin, taught in English with Latin throughout.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="From failing anatomy to top of the year">
+<meta property="og:description" content="One-to-one anatomy tutoring for medical students in Poland. Online or in Lublin, in English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='12' width='52' height='40' rx='6' fill='%23fff' stroke='%231D3A8A' stroke-width='4'/%3E%3Cpath d='M6 24h52' stroke='%23E8707F' stroke-width='3'/%3E%3Ctext x='32' y='45' font-size='20' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%231D3A8A'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Palette: day (default) ---------- */
+:root{
+  --page-bg:#F4EFE4; --ink:#1B1F2A; --muted:#4A4F5E; --accent:#1D3A8A; --accent-ink:#FFFFFF;
+  --surface:#FFFFFF; --surface-line:transparent; --link:#1D3A8A; --score-bg:#1D3A8A; --score-ink:#FFFFFF;
+  --foot-bg:#1B1F2A; --btn2-bg:#FFFFFF; --btn2-ink:#1B1F2A; --banner-bg:#FFE45C; --banner-ink:#1B1F2A;
+  --logo:#1D3A8A; --glow:0 16px 36px -16px rgba(0,0,0,.4); --deck-ink:#1B1F2A; --fix:#1D3A8A;
+  --eyebrow:#D7263D; --heading:#1B1F2A; --card:#FFFFFF; --deck-bg:#FFFFFF;
+  --deck-shadow:0 6px 16px -10px rgba(0,0,0,.35); --check:#1D3A8A; --sticky:#FFE45C; --front-tilt:0deg;
+  --hl:#FFE45C; --red:#E8707F; --rule:#D6E2F5;
+  --head-h:54px; --rule-gap:34px;
+}
+/* ---------- Palette: night (desk lamp) — follows the device's dark mode ---------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    --page-bg:radial-gradient(120% 40% at 75% 0%, #5A4027 0%, #2A211B 50%, #1C1612 100%);
+    --ink:#EFE6D6; --muted:#C9B79C; --accent:#FFD873; --accent-ink:#241B14;
+    --surface:rgba(255,255,255,.06); --surface-line:rgba(255,216,115,.18); --link:#FFD873;
+    --score-bg:rgba(255,216,115,.16); --score-ink:#FFE9B0; --foot-bg:#15100C;
+    --btn2-bg:rgba(255,255,255,.08); --btn2-ink:#EFE6D6; --banner-bg:#FFD873; --banner-ink:#241B14;
+    --logo:#FFD873; --glow:0 30px 60px -20px rgba(255,190,90,.35), 0 10px 30px -10px rgba(0,0,0,.6);
+    --deck-ink:#EFE6D6; --fix:#FFD873; --eyebrow:#FFD873; --heading:#FFD873; --card:#FBF6EA;
+    --deck-bg:rgba(255,255,255,.06); --deck-shadow:inset 0 0 0 1px rgba(255,216,115,.15);
+    --check:#E0A33A; --sticky:#FFD873; --front-tilt:-1deg;
+  }
+  html{background:#1C1612}
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#F4EFE4}
+body{margin:0;min-height:100vh;background:var(--page-bg);background-attachment:scroll;color:var(--ink);
+  font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+mark{background:var(--hl);color:#1B1F2A;padding:0 3px}
+h1,h2,.logo,.score-num,.prices-head{font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.banner{background:var(--banner-bg);color:var(--banner-ink);padding:10px 18px;font-size:14px;text-align:center}
+.banner[hidden]{display:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px 0}
+.logo{font-size:20px;color:var(--logo);text-decoration:none}
+nav.desk{display:none;align-items:center;gap:26px;font-size:16px}
+nav.desk a{color:var(--ink);text-decoration:none}
+nav.desk a.btn-small{background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:12px;font-weight:700}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:8px 0 28px}
+.stack{position:relative;flex:1 1 300px;min-width:0;height:430px}
+.card{position:absolute;border-radius:12px;background:var(--card);box-shadow:var(--glow)}
+.back2{inset:26px 2px 0 28px;transform:rotate(4deg)}
+.back1{inset:12px 18px 12px 8px;transform:rotate(-3deg)}
+.front{inset:0 10px 26px 10px;overflow:hidden;transform:rotate(var(--front-tilt));
+  background-color:#fff;
+  background-image:repeating-linear-gradient(transparent 0 calc(var(--rule-gap) - 1px), var(--rule) calc(var(--rule-gap) - 1px) var(--rule-gap));
+  background-position:0 var(--head-h)}
+.card-head{height:var(--head-h);border-bottom:2px solid var(--red);background:#fff;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#8A8270}
+.front h1{margin:0;padding:14px 16px 0;color:#1B1F2A;font-size:26px;line-height:1.13;letter-spacing:-.02em}
+.answer{margin:12px 0 0;padding:0 16px;color:#1D3A8A;font-weight:700;font-size:15px;line-height:1.4}
+.answer s{opacity:.55}
+.hero-text{flex:1 1 300px;min-width:0}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eyebrow)}
+.lead{margin:8px 0 0;font-size:17px;line-height:1.5}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{text-align:center;text-decoration:none;padding:16px 22px;border-radius:12px;font-weight:700}
+.btn-primary{flex:1 1 200px;background:var(--accent);color:var(--accent-ink)}
+.btn-secondary{flex:1 1 140px;background:var(--btn2-bg);color:var(--btn2-ink);box-shadow:inset 0 0 0 1px var(--surface-line)}
+.profile{margin-top:18px;display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:14px;box-shadow:inset 0 0 0 1px var(--surface-line)}
+.photo{flex:0 0 64px;height:64px;border-radius:50%;background:#E9E1CF;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8A8270;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.profile-text{font-size:15px;line-height:1.45}
+
+/* deck */
+#deck{padding:24px 0 40px}
+h2{margin:0;font-size:30px;line-height:1.08;color:var(--heading)}
+h2.top{margin-top:32px;font-size:26px}
+.muted{margin:10px 0 0;color:var(--muted);max-width:640px}
+.grid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.deck-card{display:block;border-radius:12px;cursor:pointer;overflow:hidden;border-top:2px solid var(--red);background:var(--deck-bg);box-shadow:var(--deck-shadow)}
+.deck-card > span{display:flex;gap:12px;padding:16px;align-items:flex-start}
+.deck-card input{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--check);cursor:pointer}
+.then{font-weight:700;font-size:16px;padding:0 3px;color:var(--deck-ink)}
+.deck-card input:checked + span .then{background:var(--hl);color:#1B1F2A}
+.fix{display:block;margin-top:8px;font-size:14px;color:var(--fix)}
+.score{margin-top:16px;display:flex;gap:16px;align-items:center;border-radius:14px;padding:16px 20px;background:var(--score-bg);color:var(--score-ink)}
+.score-num{font-size:42px;line-height:1}
+.score-num small{font-size:20px;opacity:.7}
+
+/* session + prices */
+.two-col{display:flex;flex-wrap:wrap;gap:32px;padding:16px 0 40px}
+#session{flex:1 1 340px;min-width:0}
+#session ol{margin:16px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+.faq p{margin:10px 0 0}
+.faq p:first-child{margin-top:12px}
+#book{flex:1 1 340px;min-width:0;align-self:flex-start;border-radius:14px;overflow:hidden;color:#1B1F2A;box-shadow:var(--glow);
+  background-color:#fff;background-image:repeating-linear-gradient(transparent 0 51px, var(--rule) 51px 52px);background-position:0 62px;scroll-margin-top:16px}
+.prices-head{height:60px;border-bottom:2px solid var(--red);display:flex;align-items:center;padding:0 20px;background:#fff;font-size:24px}
+.price-row{display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 20px;font-size:16px}
+.book-box{padding:14px 20px 20px;background:#fff}
+.book-box .label{margin:0 0 8px;font-size:13px;color:#6A6F7A}
+.draft{margin:0 0 14px;font-size:14px;color:#1B1F2A;white-space:pre-line;background:#F7F4EC;border-radius:8px;padding:10px 12px}
+.btn-hl{display:block;text-align:center;background:#FFE45C;color:#1B1F2A;text-decoration:none;padding:15px;border-radius:12px;font-weight:700}
+
+footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:13px;line-height:1.6}
+.footer-in{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.footer-in strong{color:#fff;font-weight:400}
+.footer-in strong a{color:#fff}
+.footer-in > span:last-child{max-width:560px}
+
+.sticky-wrap{position:fixed;left:0;right:0;bottom:14px;padding:0 16px;z-index:10}
+.sticky{display:flex;justify-content:space-between;align-items:center;height:52px;background:var(--sticky);color:#1B1F2A;text-decoration:none;
+  padding:0 20px;border-radius:12px;font-weight:700;box-shadow:0 10px 22px -12px rgba(0,0,0,.5);max-width:720px;margin:0 auto}
+
+/* ---------- Desktop layout: width ≥ 760px ---------- */
+@media (min-width:760px){
+  :root{--head-h:66px;--rule-gap:42px}
+  body{font-size:18px}
+  .wrap{padding:0 32px}
+  .logo{font-size:24px}
+  nav.desk{display:flex}
+  .hero{gap:56px;padding:36px 0 64px}
+  .stack{flex-basis:520px;height:470px}
+  .card-head{padding:0 26px}
+  .front h1{padding:24px 26px 0;font-size:37px}
+  .answer{padding:0 26px;font-size:19px}
+  .hero-text{flex-basis:380px}
+  .lead{font-size:22px}
+  h2{font-size:44px}
+  h2.top{font-size:32px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .then{font-size:18px}
+  .two-col{gap:48px;padding-bottom:72px}
+  footer{padding:30px 32px}
+  .sticky-wrap{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="banner" id="banner" hidden><b>Exam session.</b> <span id="banner-text"></span></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">gabriel.anatomy</a>
+    <nav class="desk" aria-label="Main">
+      <a href="#deck">Mistakes</a>
+      <a href="#session">Sessions</a>
+      <a href="#book">Prices</a>
+      <a href="#book" class="btn-small" data-copy="cta">Book a first session</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <div class="stack" aria-hidden="false">
+      <div class="card back2" aria-hidden="true"></div>
+      <div class="card back1" aria-hidden="true"></div>
+      <div class="card front">
+        <div class="card-head"><span>CARD 1 / ANATOMY</span><span>front</span></div>
+        <h1>Q: How do you go from failing your anatomy exam, and scoring even lower on your retake, to <mark>top of the year?</mark></h1>
+        <p class="answer">A: <s>Study harder.</s> <s>More hours.</s> Change the method. I'll show you mine.</p>
+      </div>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow" data-copy="eyebrow">One-to-one anatomy tutoring</p>
+      <p class="lead" data-copy="lead">For medical students in Poland with a retake, a colloquium, or a bad feeling about the exam. Online or in Lublin, taught in English.</p>
+      <div class="ctas">
+        <a href="#book" class="btn btn-primary" data-copy="cta">Book a first session</a>
+        <a href="#book" class="btn btn-secondary" id="cta2" data-copy="cta2">Message me</a>
+      </div>
+      <div class="profile">
+        <div class="photo" id="photo">Photo</div>
+        <div class="profile-text"><b>Gabriel</b> · 2nd-year medicine, Lublin<br><mark>Rector's Scholarship</mark> · <span id="grade">XX</span> in anatomy · <a href="https://students.umlub.edu.pl/storage/subservices/9/files/Regulamin_S_wiadczen__ANG_1.docx" target="_blank" rel="noopener">what's that ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deck" aria-labelledby="deck-h">
+    <h2 id="deck-h">My deck of mistakes</h2>
+    <p class="muted">Each card is something I did before I failed. Highlight the ones you're doing too.</p>
+    <div class="grid" id="grid"></div>
+    <div class="score" aria-live="polite">
+      <span class="score-num"><span id="count">0</span><small>/<span id="total">8</span></small></span>
+      <span id="verdict" style="font-size:16px">Highlight the cards that sound like you.</span>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div id="session">
+      <h2>What a session is</h2>
+      <ol>
+        <li><b>You talk, I test.</b> From memory, no notes.</li>
+        <li><b>One region, properly:</b> Latin, relations, supply, practical drills.</li>
+        <li><b>You leave with a plan</b> for the next week.</li>
+      </ol>
+      <h2 class="top">Questions</h2>
+      <div class="faq">
+        <p><b>Exam tomorrow?</b> <span data-copy="faqTomorrow">Message me now. If there’s a slot tonight, it’s yours.</span></p>
+        <p><b>Which exams?</b> Anatomy colloquia, the practical and the final. Sessions are in English, with Latin throughout.</p>
+        <p><b>Reviews?</b> Real Google reviews will appear here as students leave them.</p>
+      </div>
+    </div>
+    <div id="book">
+      <div class="prices-head">Prices</div>
+      <div class="price-row"><span>First session · <span class="len">XX</span> min</span><b><span class="p-first">XX</span> zł</b></div>
+      <div class="price-row"><span>Single session · <span class="len">XX</span> min</span><b><span class="p-single">XX</span> zł</b></div>
+      <div class="price-row"><span>Retake package · <span class="pkg-n">X</span> sessions</span><b><mark><span class="p-pkg">XX</span> zł</mark></b></div>
+      <div class="book-box">
+        <p class="label">Your message will start with:</p>
+        <p class="draft" id="draft">Hi Gabriel, my exam is on [date].</p>
+        <a href="#" class="btn-hl" id="send"><span data-copy="cta">Book a first session</span> →</a>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-in">
+    <strong><a id="mail-link" href="#">your@email.com</a> · <span id="phone">+48 XXX XXX XXX</span></strong>
+    <span>Independent tutoring. Not affiliated with or endorsed by the Medical University of Lublin or Jagiellonian University.</span>
+  </div>
+</footer>
+
+<div class="sticky-wrap"><a href="#book" class="sticky"><span data-copy="stickyL">Book a first session</span><span><span class="p-first">XX</span> zł →</span></a></div>
+
+<script>
+/* =====================================================================
+   CONFIG — the only things to edit when details are ready
+   ===================================================================== */
+const EMAIL = 'your@email.com';             // where "Book" / "Message me" opens an email to
+const PHONE = '+48 XXX XXX XXX';
+const ANATOMY_GRADE = 'XX';
+const PHOTO = '';                            // e.g. 'photo.jpg' (put the file next to index.html)
+const PRICES = { sessionMin: 'XX', first: 'XX', single: 'XX', packageSessions: 'X', package: 'XX' };
+
+const LATE_FROM = 22, LATE_TO = 6;           // visitor's local hours for late-night copy
+const REPLY_BY = '8:00';                     // honest reply time shown at night
+const SESSION_WINDOWS = [                    // exam-session weeks: banner shows only inside these
+  ['2027-01-25', '2027-02-21'],              // [example dates — set to your real sessions]
+  ['2027-06-14', '2027-07-11'],
+  ['2027-08-30', '2027-09-19']
+];
+const BANNER = 'I’m taking extra evening sessions until {end}. Retake package: ' + PRICES.packageSessions + ' sessions before your exam.';
+
+const MISTAKES = [
+  { then: 'Read the textbook start to finish', now: 'start from the exam questions' },
+  { then: 'Highlighted instead of testing myself', now: 'blank page, draw, label' },
+  { then: 'Left the Latin for later', now: 'Latin from day one' },
+  { then: 'Left the practical to the last week', now: 'drills every session' },
+  { then: 'Learned structures as separate facts', now: 'origin, course, relations, supply' },
+  { then: 'Rewrote notes to look nice', now: 'notes short enough to quiz from' },
+  { then: 'Never said anything out loud', now: 'say it or you don’t know it' },
+  { then: 'Counted hours, not recall', now: 'fewer, harder hours' }
+];
+const COPY = {
+  day: { eyebrow: 'One-to-one anatomy tutoring', lead: 'For medical students in Poland with a retake, a colloquium, or a bad feeling about the exam. Online or in Lublin, taught in English.', cta: 'Book a first session', cta2: 'Message me', stickyL: 'Book a first session', faqTomorrow: 'Message me now. If there’s a slot tonight, it’s yours.' },
+  late: { eyebrow: 'Up late before an exam?', lead: 'I’ve been exactly here. Message me now and I’ll reply by ' + REPLY_BY + ' with what to do first. One-to-one, online or in Lublin, in English.', cta: 'Message me now', cta2: 'See prices', stickyL: 'Message me now', faqTomorrow: 'Message me tonight. I reply by ' + REPLY_BY + ' with the three things worth your last hours.' }
+};
+/* ===================================================================== */
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+  const setAll = (sel, v) => $$(sel).forEach((el) => { el.textContent = v; });
+
+  // Details
+  setAll('.len', PRICES.sessionMin); setAll('.p-first', PRICES.first); setAll('.p-single', PRICES.single);
+  setAll('.pkg-n', PRICES.packageSessions); setAll('.p-pkg', PRICES.package);
+  $('#grade').textContent = ANATOMY_GRADE; $('#phone').textContent = PHONE;
+  $('#mail-link').textContent = EMAIL; $('#mail-link').href = 'mailto:' + EMAIL;
+  if (PHOTO) { const img = new Image(); img.src = PHOTO; img.alt = 'Gabriel'; const ph = $('#photo'); ph.textContent = ''; ph.appendChild(img); }
+
+  // Late-night copy (visitor's local time)
+  const now = new Date(), h = now.getHours();
+  const late = h >= LATE_FROM || h < LATE_TO;
+  const c = late ? COPY.late : COPY.day;
+  $$('[data-copy]').forEach((el) => { const k = el.getAttribute('data-copy'); if (c[k]) el.textContent = c[k]; });
+  if (late) $('#cta2').href = '#book';
+
+  // Exam-session banner
+  const pad = (n) => String(n).padStart(2, '0');
+  const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  const win = SESSION_WINDOWS.find(([a, b]) => today >= a && today <= b);
+  if (win) {
+    const end = new Date(win[1] + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    $('#banner-text').textContent = BANNER.replace('{end}', end);
+    $('#banner').hidden = false;
+  }
+
+  // Deck of mistakes
+  const grid = $('#grid'), ticked = new Set();
+  MISTAKES.forEach((m, i) => {
+    const label = document.createElement('label'); label.className = 'deck-card';
+    const row = document.createElement('span');
+    const box = document.createElement('input'); box.type = 'checkbox';
+    const text = document.createElement('span');
+    const then = document.createElement('span'); then.className = 'then'; then.textContent = m.then;
+    const fix = document.createElement('span'); fix.className = 'fix';
+    const b = document.createElement('b'); b.textContent = 'Fix:'; fix.append(b, ' ' + m.now);
+    text.append(then, fix); row.append(box, text); label.append(row); grid.append(label);
+    box.addEventListener('change', () => { box.checked ? ticked.add(i) : ticked.delete(i); update(); });
+  });
+  $('#total').textContent = MISTAKES.length;
+
+  function draftText() {
+    const list = MISTAKES.filter((m, i) => ticked.has(i)).map((m) => m.then.toLowerCase());
+    return 'Hi Gabriel, my exam is on [date].' + (list.length ? '\nI’m doing: ' + list.join('; ') + '.' : '');
+  }
+  function update() {
+    const n = ticked.size;
+    $('#count').textContent = n;
+    $('#verdict').textContent = n === 0 ? 'Highlight the cards that sound like you.'
+      : n < 3 ? 'A couple of habits. One session shows how much.' : 'That’s my old deck. We fix this first.';
+    const d = draftText();
+    $('#draft').textContent = d;
+    $('#send').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Anatomy tutoring') + '&body=' + encodeURIComponent(d + '\n\n');
+  }
+  update();
+})();
+</script>
+</body>
+</html>
