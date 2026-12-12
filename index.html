@@ -115,9 +115,15 @@ h2.top{margin-top:32px;font-size:26px}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{margin:0;padding:0 18px 16px;color:var(--ink)}
 #book{flex:1 1 340px;min-width:0;align-self:flex-start;border-radius:14px;overflow:hidden;color:#1B1F2A;box-shadow:var(--glow);
-  background-color:#fff;background-image:repeating-linear-gradient(transparent 0 51px, var(--rule) 51px 52px);background-position:0 62px;scroll-margin-top:16px}
+  background:#fff;scroll-margin-top:16px}
 .prices-head{height:60px;border-bottom:2px solid var(--red);display:flex;align-items:center;padding:0 20px;background:#fff;font-size:24px}
-.price-row{display:flex;justify-content:space-between;align-items:center;height:52px;padding:0 20px;font-size:16px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:12px 20px;font-size:16px;border-bottom:1px solid var(--rule)}
+.price-row small{display:block;font-size:13px;color:#6A6F7A;font-weight:400;margin-top:2px}
+.pname{font-weight:700}
+.pval{text-align:right;white-space:nowrap}
+.pval b{font-size:18px}
+.price-row small.save{display:table;background:#E4F4E8;color:#1E6B37;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:4px}
+.price-row.best{background:#FFFBE6}
 .book-box{padding:14px 20px 20px;background:#fff}
 .book-box .label{margin:0 0 8px;font-size:13px;color:#6A6F7A}
 .draft{margin:0 0 14px;font-size:14px;color:#1B1F2A;white-space:pre-line;background:#F7F4EC;border-radius:8px;padding:10px 12px}
@@ -221,10 +227,10 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
     </div>
     <div id="book">
       <div class="prices-head">Prices</div>
-      <div class="price-row"><span>Trial class · <span class="len">60</span> min</span><b><span class="p-trial">50</span> zł</b></div>
-      <div class="price-row"><span>Single class · <span class="len">60</span> min</span><b><span class="p-single">190</span> zł</b></div>
-      <div class="price-row"><span>5 classes · <span class="p-five">170</span> zł each</span><b><span class="t-five">850</span> zł</b></div>
-      <div class="price-row"><span>10 classes · <span class="p-ten">150</span> zł each</span><b><mark><span class="t-ten">1500</span> zł</mark></b></div>
+      <div class="price-row"><span class="pname">Trial class<small>Your first class, once</small></span><span class="pval"><b><span class="p-trial">80</span> zł</b></span></div>
+      <div class="price-row"><span class="pname">Single class<small><span class="len">60</span> min, one-to-one</small></span><span class="pval"><b><span class="p-single">250</span> zł</b></span></div>
+      <div class="price-row"><span class="pname">5 classes<small class="save">You save <span class="s-five">255</span> zł</small></span><span class="pval"><b><span class="p-five">199</span> zł</b><small>per class, <span class="t-five">995</span> zł total</small></span></div>
+      <div class="price-row best"><span class="pname">10 classes<small class="save">You save <span class="s-ten">810</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">169</span> zł</mark></b><small>per class, <span class="t-ten">1690</span> zł total</small></span></div>
       <div class="book-box">
         <p class="label">Your message will start with:</p>
         <p class="draft" id="draft">Hi Gabriel, my exam is on [date].</p>
@@ -257,7 +263,7 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
   </div>
 </footer>
 
-<div class="sticky-wrap"><a href="#book" class="sticky"><span data-copy="stickyL">Book a trial class</span><span>Trial <span class="p-trial">50</span> zł →</span></a></div>
+<div class="sticky-wrap"><a href="#book" class="sticky"><span data-copy="stickyL">Book a trial class</span><span>Trial <span class="p-trial">80</span> zł →</span></a></div>
 
 <script>
 /* =====================================================================
@@ -267,7 +273,7 @@ const EMAIL = 'your@email.com';             // where "Book" / "Message me" opens
 const PHONE = '+48 XXX XXX XXX';
 const ANATOMY_GRADE = 'XX';                 // hidden on the page until set
 const PHOTO = '';                            // e.g. 'photo.jpg' (put the file next to index.html)
-const PRICES = { classMin: 60, trial: 50, single: 190, five: 170, ten: 150 };   // zł per class; package totals are worked out
+const PRICES = { classMin: 60, trial: 80, single: 250, five: 199, ten: 169 };   // zł per class; package totals are worked out
 
 const LATE_FROM = 22, LATE_TO = 6;           // visitor's local hours for late-night copy
 const REPLY_BY = '8:00';                     // honest reply time shown at night
@@ -303,6 +309,8 @@ const COPY = {
   setAll('.len', PRICES.classMin); setAll('.p-trial', PRICES.trial); setAll('.p-single', PRICES.single);
   setAll('.p-five', PRICES.five); setAll('.p-ten', PRICES.ten);
   setAll('.t-five', PRICES.five * 5); setAll('.t-ten', PRICES.ten * 10);
+  // savings are against booking the same number of single classes
+  setAll('.s-five', (PRICES.single - PRICES.five) * 5); setAll('.s-ten', (PRICES.single - PRICES.ten) * 10);
   if (ANATOMY_GRADE && ANATOMY_GRADE !== 'XX') $('#grade').textContent = ANATOMY_GRADE; else $('#grade-wrap').remove(); $('#phone').textContent = PHONE;
   $('#mail-link').textContent = EMAIL; $('#mail-link').href = 'mailto:' + EMAIL;
   if (PHOTO) { const img = new Image(); img.src = PHOTO; img.alt = 'Gabriel'; const ph = $('#photo'); ph.textContent = ''; ph.appendChild(img); }
