@@ -225,10 +225,10 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
     </div>
     <div id="book">
       <div class="prices-head">Prices</div>
-      <div class="price-row"><span class="pname">Trial class<small>Your first class, once</small></span><span class="pval"><b><span class="p-trial">50</span> zł</b></span></div>
-      <div class="price-row"><span class="pname">Single class<small><span class="len">60</span> min, one-to-one</small></span><span class="pval"><b><span class="p-single">190</span> zł</b></span></div>
-      <div class="price-row"><span class="pname">5 classes<small class="save">You save <span class="s-five">100</span> zł</small></span><span class="pval"><b><span class="p-five">170</span> zł</b><small>per class, <span class="t-five">850</span> zł total</small></span></div>
-      <div class="price-row best"><span class="pname">10 classes<small class="save">You save <span class="s-ten">400</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">150</span> zł</mark></b><small>per class, <span class="t-ten">1500</span> zł total</small></span></div>
+      <div class="price-row"><span class="pname">Trial class<small>Your first class, once</small></span><span class="pval"><b><span class="p-trial">49.99</span> zł</b></span></div>
+      <div class="price-row"><span class="pname">Single class<small><span class="len">60</span> min, one-to-one</small></span><span class="pval"><b><span class="p-single">189.99</span> zł</b></span></div>
+      <div class="price-row"><span class="pname">5 classes<small class="save">You save <span class="s-five">100</span> zł</small></span><span class="pval"><b><span class="p-five">169.99</span> zł</b><small>per class, <span class="t-five">849.95</span> zł total</small></span></div>
+      <div class="price-row best"><span class="pname">10 classes<small class="save">You save <span class="s-ten">400</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">149.99</span> zł</mark></b><small>per class, <span class="t-ten">1499.90</span> zł total</small></span></div>
       <div class="book-box">
         <p class="label">Your message will start with:</p>
         <p class="draft" id="draft">Hi Gabriel, my exam is on [date].</p>
@@ -261,7 +261,7 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
   </div>
 </footer>
 
-<div class="sticky-wrap"><a href="#book" class="sticky"><span data-copy="stickyL">Book a trial class</span><span>Trial <span class="p-trial">50</span> zł →</span></a></div>
+<div class="sticky-wrap"><a href="#book" class="sticky"><span data-copy="stickyL">Book a trial class</span><span>Trial <span class="p-trial">49.99</span> zł →</span></a></div>
 
 <script>
 /* =====================================================================
@@ -271,7 +271,7 @@ const EMAIL = 'your@email.com';             // where "Book" / "Message me" opens
 const PHONE = '+48 XXX XXX XXX';
 const ANATOMY_GRADE = 'XX';                 // hidden on the page until set
 const PHOTO = '';                            // e.g. 'photo.jpg' (put the file next to index.html)
-const PRICES = { classMin: 60, trial: 50, single: 190, five: 170, ten: 150 };   // zł per class; package totals are worked out
+const PRICES = { classMin: 60, trial: 49.99, single: 189.99, five: 169.99, ten: 149.99 };   // zł per class; package totals are worked out
 
 const LATE_FROM = 22, LATE_TO = 6;           // visitor's local hours for late-night copy
 const REPLY_BY = '8:00';                     // honest reply time shown at night
@@ -304,11 +304,16 @@ const COPY = {
   const setAll = (sel, v) => $$(sel).forEach((el) => { el.textContent = v; });
 
   // Details
-  setAll('.len', PRICES.classMin); setAll('.p-trial', PRICES.trial); setAll('.p-single', PRICES.single);
-  setAll('.p-five', PRICES.five); setAll('.p-ten', PRICES.ten);
-  setAll('.t-five', PRICES.five * 5); setAll('.t-ten', PRICES.ten * 10);
+  // Work in whole grosze so 5 x 169.99 is 849.95, not 849.9499999; whole amounts drop the ".00".
+  const gr = (zl) => Math.round(zl * 100);
+  const zl = (g) => (g % 100 === 0 ? String(g / 100) : (g / 100).toFixed(2));
+  setAll('.len', PRICES.classMin);
+  setAll('.p-trial', zl(gr(PRICES.trial))); setAll('.p-single', zl(gr(PRICES.single)));
+  setAll('.p-five', zl(gr(PRICES.five))); setAll('.p-ten', zl(gr(PRICES.ten)));
+  setAll('.t-five', zl(gr(PRICES.five) * 5)); setAll('.t-ten', zl(gr(PRICES.ten) * 10));
   // savings are against booking the same number of single classes
-  setAll('.s-five', (PRICES.single - PRICES.five) * 5); setAll('.s-ten', (PRICES.single - PRICES.ten) * 10);
+  setAll('.s-five', zl((gr(PRICES.single) - gr(PRICES.five)) * 5));
+  setAll('.s-ten', zl((gr(PRICES.single) - gr(PRICES.ten)) * 10));
   if (ANATOMY_GRADE && ANATOMY_GRADE !== 'XX') $('#grade').textContent = ANATOMY_GRADE; else $('#grade-wrap').remove(); $('#phone').textContent = PHONE;
   $('#mail-link').textContent = EMAIL; $('#mail-link').href = 'mailto:' + EMAIL;
   if (PHOTO) { const img = new Image(); img.src = PHOTO; img.alt = 'Gabriel'; const ph = $('#photo'); ph.textContent = ''; ph.appendChild(img); }
