@@ -110,6 +110,9 @@ h2.top{margin-top:32px;font-size:26px}
 .pval b{font-size:18px}
 .price-row small.save{display:table;background:#E4F4E8;color:#1E6B37;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:4px}
 .price-row.best{background:#FFFBE6}
+.sale-only[hidden]{display:none!important}
+.price-row .was{text-decoration:line-through;color:#8A8F99}
+.price-row small.free{display:table;background:#FFE45C;color:#1B1F2A;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:4px}
 .book-box{padding:14px 20px 20px;background:#fff}
 .book-box .label{margin:0 0 8px;font-size:13px;color:#6A6F7A}
 .draft{margin:0 0 14px;font-size:14px;color:#1B1F2A;white-space:pre-line;background:#F7F4EC;border-radius:8px;padding:10px 12px}
@@ -153,7 +156,7 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
 </head>
 <body>
 
-<div class="banner" id="banner" hidden><b>Exam session.</b> <span id="banner-text"></span></div>
+<div class="banner" id="banner" hidden><b id="banner-head">Exam session.</b> <span id="banner-text"></span></div>
 
 <div class="wrap">
   <header class="top">
@@ -215,8 +218,8 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
       <div class="prices-head">Prices</div>
       <div class="price-row"><span class="pname">Trial class<small>Your first class, once</small></span><span class="pval"><b><span class="p-trial">49.99</span> zł</b></span></div>
       <div class="price-row"><span class="pname">Single class<small><span class="len">60</span> min, one-to-one</small></span><span class="pval"><b><span class="p-single">189.99</span> zł</b></span></div>
-      <div class="price-row"><span class="pname">5 classes<small class="save">You save <span class="s-five">100</span> zł</small></span><span class="pval"><b><span class="p-five">169.99</span> zł</b><small>per class, <span class="t-five">849.95</span> zł total</small></span></div>
-      <div class="price-row best"><span class="pname">10 classes<small class="save">You save <span class="s-ten">400</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">149.99</span> zł</mark></b><small>per class, <span class="t-ten">1499.90</span> zł total</small></span></div>
+      <div class="price-row"><span class="pname">5 classes<small class="free sale-only" hidden>1 class free</small><small class="save">You save <span class="s-five">100</span> zł</small></span><span class="pval"><b><span class="p-five">169.99</span> zł</b><small>per class, <span class="w-five was sale-only" hidden></span> <span class="t-five">849.95</span> zł total</small></span></div>
+      <div class="price-row best"><span class="pname">10 classes<small class="free sale-only" hidden>1 class free</small><small class="save">You save <span class="s-ten">400</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">149.99</span> zł</mark></b><small>per class, <span class="w-ten was sale-only" hidden></span> <span class="t-ten">1499.90</span> zł total</small></span></div>
       <div class="book-box">
         <p class="label">Your message will start with:</p>
         <p class="draft" id="draft">Hi Gabriel, my exam is on [date].</p>
@@ -261,6 +264,11 @@ const ANATOMY_GRADE = 'XX';                 // hidden on the page until set
 const PHOTO = 'photo.jpg';                            // e.g. 'photo.jpg' (put the file next to index.html)
 const PRICES = { classMin: 60, trial: 49.99, single: 189.99, five: 169.99, ten: 149.99 };   // zł per class; package totals are worked out
 
+// New Year offer: packages cost one class less. Switches itself off at ENDS (Polish time).
+// Keep SPOTS true: it is the number of package places you will actually sell at this price.
+const SALE = { on: true, ends: '2027-01-01T00:00:00+01:00', endText: '31 December', fivePay: 4, tenPay: 9, spots: 5 };
+const SALE_BANNER = 'Until {end}: 5 classes for the price of 4, 10 for the price of 9. I’m taking {spots} more students at this price, then it ends.';
+
 const LATE_FROM = 22, LATE_TO = 6;           // visitor's local hours for late-night copy
 const REPLY_BY = '8:00';                     // honest reply time shown at night
 const SESSION_WINDOWS = [                    // exam-session weeks: banner shows only inside these
@@ -297,11 +305,19 @@ const COPY = {
   const zl = (g) => (g % 100 === 0 ? String(g / 100) : (g / 100).toFixed(2));
   setAll('.len', PRICES.classMin);
   setAll('.p-trial', zl(gr(PRICES.trial))); setAll('.p-single', zl(gr(PRICES.single)));
-  setAll('.p-five', zl(gr(PRICES.five))); setAll('.p-ten', zl(gr(PRICES.ten)));
-  setAll('.t-five', zl(gr(PRICES.five) * 5)); setAll('.t-ten', zl(gr(PRICES.ten) * 10));
+  const saleOn = SALE.on && Date.now() < new Date(SALE.ends).getTime();
+  // package totals: during the offer you pay for one class fewer at the package rate
+  const tFive = gr(PRICES.five) * (saleOn ? SALE.fivePay : 5), tTen = gr(PRICES.ten) * (saleOn ? SALE.tenPay : 10);
+  setAll('.p-five', zl(Math.round(tFive / 5))); setAll('.p-ten', zl(Math.round(tTen / 10)));
+  setAll('.t-five', zl(tFive)); setAll('.t-ten', zl(tTen));
   // savings are against booking the same number of single classes
-  setAll('.s-five', zl((gr(PRICES.single) - gr(PRICES.five)) * 5));
-  setAll('.s-ten', zl((gr(PRICES.single) - gr(PRICES.ten)) * 10));
+  setAll('.s-five', zl(gr(PRICES.single) * 5 - tFive));
+  setAll('.s-ten', zl(gr(PRICES.single) * 10 - tTen));
+  if (saleOn) {
+    // "was" = the normal package price, which is also the lowest price in the 30 days before the offer
+    setAll('.w-five', zl(gr(PRICES.five) * 5)); setAll('.w-ten', zl(gr(PRICES.ten) * 10));
+    $$('.sale-only').forEach((el) => { el.hidden = false; });
+  }
   if (ANATOMY_GRADE && ANATOMY_GRADE !== 'XX') $('#grade').textContent = ANATOMY_GRADE; else $('#grade-wrap').remove(); $('#phone').textContent = PHONE;
   $('#mail-link').textContent = EMAIL; $('#mail-link').href = 'mailto:' + EMAIL;
   if (PHOTO) { const img = new Image(); img.src = PHOTO; img.alt = 'Gabriel'; const ph = $('#photo'); ph.textContent = ''; ph.appendChild(img); }
@@ -317,7 +333,11 @@ const COPY = {
   const pad = (n) => String(n).padStart(2, '0');
   const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
   const win = SESSION_WINDOWS.find(([a, b]) => today >= a && today <= b);
-  if (win) {
+  if (saleOn) {
+    $('#banner-head').textContent = 'New Year offer.';
+    $('#banner-text').textContent = SALE_BANNER.replace('{end}', SALE.endText).replace('{spots}', SALE.spots);
+    $('#banner').hidden = false;
+  } else if (win) {
     const end = new Date(win[1] + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
     $('#banner-text').textContent = BANNER.replace('{end}', end);
     $('#banner').hidden = false;
