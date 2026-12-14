@@ -219,7 +219,7 @@ footer{background:var(--foot-bg);color:#B9B3A5;padding:30px 18px 96px;font-size:
       <div class="price-row"><span class="pname">Trial class<small>Your first class, once</small></span><span class="pval"><b><span class="p-trial">49.99</span> zł</b></span></div>
       <div class="price-row"><span class="pname">Single class<small><span class="len">60</span> min, one-to-one</small></span><span class="pval"><b><span class="p-single">189.99</span> zł</b></span></div>
       <div class="price-row"><span class="pname">5 classes<small class="free sale-only" hidden>1 class free</small><small class="save">You save <span class="s-five">100</span> zł</small></span><span class="pval"><b><span class="p-five">169.99</span> zł</b><small>per class, <span class="w-five was sale-only" hidden></span> <span class="t-five">849.95</span> zł total</small></span></div>
-      <div class="price-row best"><span class="pname">10 classes<small class="free sale-only" hidden>1 class free</small><small class="save">You save <span class="s-ten">400</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">149.99</span> zł</mark></b><small>per class, <span class="w-ten was sale-only" hidden></span> <span class="t-ten">1499.90</span> zł total</small></span></div>
+      <div class="price-row best"><span class="pname">10 classes<small class="free sale-only" hidden>2 classes free</small><small class="save">You save <span class="s-ten">400</span> zł</small></span><span class="pval"><b><mark><span class="p-ten">149.99</span> zł</mark></b><small>per class, <span class="w-ten was sale-only" hidden></span> <span class="t-ten">1499.90</span> zł total</small></span></div>
       <div class="book-box">
         <p class="label">Your message will start with:</p>
         <p class="draft" id="draft">Hi Gabriel, my exam is on [date].</p>
@@ -266,8 +266,8 @@ const PRICES = { classMin: 60, trial: 49.99, single: 189.99, five: 169.99, ten: 
 
 // New Year offer: packages cost one class less. Switches itself off at ENDS (Polish time).
 // Keep SPOTS true: it is the number of package places you will actually sell at this price.
-const SALE = { on: true, ends: '2027-01-01T00:00:00+01:00', endText: '31 December', fivePay: 4, tenPay: 9, spots: 5 };
-const SALE_BANNER = 'Until {end}: 5 classes for the price of 4, 10 for the price of 9. I’m taking {spots} more students at this price, then it ends.';
+const SALE = { on: true, ends: '2027-01-01T00:00:00+01:00', endText: '31 December', fivePay: 4, tenPay: 8, spots: 5 };
+const SALE_BANNER = 'Until {end}: 5 classes for the price of 4, 10 for the price of 8. I’m taking {spots} more students at this price, then it ends.';
 
 const LATE_FROM = 22, LATE_TO = 6;           // visitor's local hours for late-night copy
 const REPLY_BY = '8:00';                     // honest reply time shown at night
